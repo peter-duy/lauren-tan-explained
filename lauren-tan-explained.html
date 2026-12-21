@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Lauren Tan Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f9fa; --paper:#ffffff; --ink:#10233c; --muted:#52657c; --line:#d7e0e8;
+  --navy:#0f2340; --navy2:#16345e; --teal:#0e7c7b; --teal-soft:#e2f1f0;
+  --gold:#b8861d; --gold-soft:#fbf0d3; --red:#b33a3a; --red-soft:#fbe9e7;
+  --code-bg:#0f2340; --code-ink:#e8f0f7;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1626;--paper:#101f36;--ink:#ecf2f8;--muted:#a9bccd;--line:#263c5c;
+  --navy:#eaf1f8;--navy2:#cfe0f2;--teal:#3ec6c2;--teal-soft:#123332;--gold:#e3b34e;--gold-soft:#332a12;
+  --red:#ff9a8f;--red-soft:#3a1d1d;--code-bg:#081222;--code-ink:#e8f0f7}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal);text-underline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.08;margin:0;color:var(--navy)}
+h2{font-size:clamp(28px,5.4vw,40px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.lede{font-size:18px;color:var(--muted)}
+small,.small{font-size:13.5px;color:var(--muted)}
+
+/* hero */
+.hero{background:var(--navy);color:#eef4fa;margin:0 -20px;padding:38px 20px 34px;border-bottom:5px solid var(--gold)}
+@media(prefers-color-scheme:dark){.hero{background:#081222}}
+.hero .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e3b34e;margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(38px,8.5vw,64px);font-weight:800;letter-spacing:-.015em;max-width:14ch}
+.hero .thesis{margin-top:20px;font-size:clamp(19px,4.6vw,25px);line-height:1.45;font-weight:600;max-width:34ch}
+.hero .thesis em{color:#5fd3cf;font-style:normal}
+.hero .sub{margin-top:14px;color:#b9cadd;max-width:58ch;font-size:16px}
+.srcrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.srcrow a{display:inline-flex;align-items:center;min-height:42px;padding:9px 14px;border:1px solid #3a5a84;color:#fff;
+  text-decoration:none;font-weight:600;font-size:14.5px;border-radius:4px;background:rgba(255,255,255,.04)}
+.srcrow a:hover{border-color:#e3b34e}
+.srcrow a b{color:#e3b34e;margin-right:7px;font-weight:800}
+
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 4px}
+nav.toc a{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+nav.toc a:hover{border-color:var(--teal);color:var(--teal)}
+
+section{padding:44px 0 6px}
+.secnum{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em;margin-bottom:8px}
+.body{margin-top:16px;display:grid;gap:14px;font-size:16.5px;max-width:68ch}
+.body strong{color:var(--navy)}
+.callout{border:1px solid var(--line);border-left:5px solid var(--gold);background:var(--paper);padding:18px 20px;margin-top:20px}
+.callout p{font-size:17px}
+.callout .who{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* timeline */
+.timeline{margin-top:22px;border:1px solid var(--line);background:var(--paper)}
+.tl-row{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:baseline;padding:15px 18px;border-top:1px solid var(--line)}
+.tl-row:first-child{border-top:0}
+.tl-date{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--teal)}
+.tl-what{font-size:15.5px}
+.tl-n{font-family:Newsreader,serif;font-size:30px;font-weight:800;color:var(--navy);white-space:nowrap}
+.tl-n span{font-size:13px;font-family:Archivo,sans-serif;color:var(--muted);font-weight:600}
+@media(max-width:560px){.tl-row{grid-template-columns:82px 1fr}.tl-n{grid-column:2}}
+
+/* demo */
+.demo{margin-top:22px;border:1px solid var(--line);background:var(--paper)}
+.demo-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.demo-head h3{font-family:Archivo,sans-serif;font-size:16px;font-weight:800}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--muted);padding:9px 14px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:var(--teal);color:#06201f}}
+.demo-body{padding:18px}
+.demo-rule{font-family:"JetBrains Mono",monospace;font-size:13.5px;padding:12px 14px;margin-bottom:14px;border:1px dashed var(--line)}
+.demo-rule.bad{background:var(--red-soft)}
+.demo-rule.good{background:var(--teal-soft)}
+#demoLog{display:grid;gap:8px;min-height:44px}
+.logline{font-family:"JetBrains Mono",monospace;font-size:13px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.logline.fail{border-color:var(--red);color:var(--red);font-weight:600}
+.logline.pass{border-color:var(--teal);color:var(--teal);font-weight:600}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:10px 18px;font-weight:700;border-radius:4px;font-size:15px}
+@media(prefers-color-scheme:dark){.btn{background:var(--teal);border-color:var(--teal);color:#06201f}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+#demoCount{font-weight:800;color:var(--navy)}
+
+/* versus */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border:1px solid var(--line);background:var(--paper)}
+.versus>div{padding:20px}
+.versus>div+div{border-left:1px solid var(--line)}
+.versus h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:800;margin-bottom:12px}
+.versus .lose h3{color:var(--red)} .versus .win h3{color:var(--teal)}
+.versus ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+@media(max-width:640px){.versus{grid-template-columns:1fr}.versus>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+.bigstat{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-top:20px;padding:18px 20px;background:var(--gold-soft);border:1px solid var(--line)}
+.bigstat .n{font-family:Newsreader,serif;font-size:clamp(30px,7vw,44px);font-weight:800;color:var(--navy)}
+.bigstat p{max-width:44ch;font-size:15.5px}
+
+/* code */
+pre{background:var(--code-bg);color:var(--code-ink);padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;
+  font-size:13.5px;line-height:1.65;margin:18px 0 0;border-radius:4px}
+pre .cm{color:#8fb3d9} pre .st{color:#f2cd7e} pre .kw{color:#5fd3cf}
+.promptbox{margin-top:20px;border:1px solid var(--teal);background:var(--teal-soft);padding:18px 20px}
+.promptbox p{font-size:17px;font-weight:600}
+.promptbox button{margin-top:14px}
+
+/* pyramid */
+.pyr-wrap{margin-top:24px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:stretch}
+.cost{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.12em}
+.cost .line{flex:1;width:2px;background:linear-gradient(var(--teal),var(--gold),var(--red));position:relative}
+.cost .line::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;border-top:9px solid var(--red);border-bottom:0}
+.cost span{writing-mode:vertical-rl}
+.pyr{display:grid;gap:6px;justify-items:center}
+.band{width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  padding:15px 18px;border-radius:3px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.band .t{font-weight:800;font-size:16.5px}
+.band .q{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.band .tag{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;white-space:nowrap}
+.band[data-i="0"]{width:100%;border-top:5px solid var(--teal)} .band[data-i="0"] .tag{color:var(--teal)}
+.band[data-i="1"]{width:92%;border-top:5px solid #2a9d8f} .band[data-i="1"] .tag{color:#2a9d8f}
+.band[data-i="2"]{width:84%;border-top:5px solid var(--gold)} .band[data-i="2"] .tag{color:var(--gold)}
+.band[data-i="3"]{width:76%;border-top:5px solid #c97b2d} .band[data-i="3"] .tag{color:#c97b2d}
+.band[data-i="4"]{width:68%;border-top:5px solid var(--red)} .band[data-i="4"] .tag{color:var(--red)}
+.band[aria-expanded="true"]{outline:2px solid var(--navy);outline-offset:-2px}
+@media(max-width:560px){.band[data-i]{width:100%}.band{flex-direction:column;gap:4px}}
+.pyr-detail{margin-top:16px;border:1px solid var(--line);background:var(--paper);padding:20px}
+.pyr-detail h3{margin-bottom:10px}
+.pyr-detail .body{margin-top:0;font-size:15.5px}
+.pyr-detail ul{margin:12px 0 0;padding-left:18px;display:grid;gap:7px;font-size:15.5px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.stat{background:var(--paper);padding:18px}
+.stat .n{font-family:Newsreader,serif;font-size:clamp(26px,6vw,38px);font-weight:800;color:var(--navy);line-height:1.1}
+.stat .l{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.bars{margin-top:22px;border:1px solid var(--line);background:var(--paper);padding:18px 20px;display:grid;gap:16px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 84px;gap:12px;align-items:center;font-size:14px}
+.bar-track{height:18px;background:var(--bg);border:1px solid var(--line)}
+.bar-fill{height:100%;background:var(--teal)}
+.bar-fill.gold{background:var(--gold)}
+.bar-v{font-family:"JetBrains Mono",monospace;font-weight:600;text-align:right}
+@media(max-width:560px){.bar-row{grid-template-columns:104px 1fr 70px}}
+
+/* tables / lists */
+.rows{margin-top:20px;border:1px solid var(--line);background:var(--paper)}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:17px 20px;border-top:1px solid var(--line);align-items:start}
+.row:first-child{border-top:0}
+.row h3{font-family:Archivo,sans-serif;font-size:16px;font-weight:800}
+.row p{margin-top:5px;font-size:15px;color:var(--muted);max-width:62ch}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pill.wait{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+.pill.ok{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+.linklist{margin-top:20px;border:1px solid var(--line);background:var(--paper)}
+.linklist a{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px;padding:13px 18px;
+  border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.linklist a:first-child{border-top:0}
+.linklist a:hover{color:var(--teal)}
+.linklist a span{color:var(--muted);font-weight:400;font-size:13.5px;text-align:right}
+.linklist a::after{content:"↗";color:var(--gold);font-weight:800}
+
+footer{margin-top:56px;border-top:2px solid var(--navy);padding-top:20px;color:var(--muted);font-size:14px;display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Lauren Tan · “All Code Is Slop (Except Mine)”</p>
+  <h1>Stop telling the agent the rule.</h1>
+  <p class="thesis">Make the rule <em>impossible to break</em>. Turn every correction into a check that fails.</p>
+  <p class="sub">Lauren Tan (handle: poteto) is a principal engineer on Grok Bot at SpaceXSI. Her team merged
+  10,926 pull requests in October with a revert rate under 0.5%. This page explains how, in plain sentences,
+  and what it means for the way Kevin and peet work.</p>
+  <div class="srcrow">
+    <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener"><b>▶</b> Her talk on YouTube</a>
+    <a href="https://www.tiktok.com/@thehypekevin/video/7709533096781040903" target="_blank" rel="noopener"><b>▶</b> @thehypekevin breakdown (10:20)</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#timer">The 183 timers</a><a href="#prose">Why rules lose</a><a href="#fix">The fix</a>
+  <a href="#pyramid">Potato pyramid</a><a href="#numbers">The numbers</a><a href="#pstack">pstack</a>
+  <a href="#kevin">For Kevin + peet</a><a href="#saved">Saved reels</a>
+</nav>
+
+<section id="timer">
+  <p class="secnum">01 · THE STORY</p>
+  <h2>One lazy fix became 183 timers</h2>
+  <div class="body">
+    <p>Imagine your app's menu flashes for a split second when it closes. You ask the agent to fix it.
+    The lazy fix is one line: wrap the close in a <strong><code>setTimeout(…, 0)</code></strong> so it runs one tick later.
+    The flash disappears. The agent even writes a helpful comment above it explaining the wait, and admits
+    the real fix would be a bigger change.</p>
+    <p>You approve it because it works. That timer is now in your repo.</p>
+    <p>Next week, a fresh agent session is fixing your modal, which also flashes. It searches your code for
+    how flashing is handled here. It finds the timer, with its comment explaining why the timer is fine.
+    So it copies the timer into the modal. Then the tooltip gets one.</p>
+    <p>This actually happened at Cursor:</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-row"><span class="tl-date">Sep 9</span><span class="tl-what">One <code>setTimeout</code> flicker fix lands, with an excuse comment above it.</span><span class="tl-n">1 <span>timer</span></span></div>
+    <div class="tl-row"><span class="tl-date">Oct 3</span><span class="tl-what">The timer gets copied into a shared module, so every surface can reuse it.</span><span class="tl-n">↗ <span>spreading</span></span></div>
+    <div class="tl-row"><span class="tl-date">Oct 17</span><span class="tl-what">Five weeks after the first one, the workaround is everywhere.</span><span class="tl-n">183 <span>timers</span></span></div>
+  </div>
+  <div class="body">
+    <p>The reason is simple: <strong>an agent writes its output from what it reads, and your codebase is one of
+    the biggest things it reads.</strong> A workaround sitting in your code does not look like a mistake to the next
+    agent. It looks like the established pattern for this codebase, with a comment vouching for it.</p>
+    <p>There is an old name for this: <strong>Broken Windows</strong>, from <em>The Pragmatic Programmer</em> in 1999.
+    One flaw left alone tells the next person it is fine to add another. With agents, the next person goes
+    looking through your code on every single task.</p>
+  </div>
+
+  <div class="demo">
+    <div class="demo-head">
+      <h3>Try it: fix the next flicker</h3>
+      <div class="seg" role="group" aria-label="Rule type">
+        <button id="modeProse" aria-pressed="true">Prose rule</button>
+        <button id="modeCheck" aria-pressed="false">Failing check</button>
+      </div>
+    </div>
+    <div class="demo-body">
+      <p class="demo-rule bad" id="demoRule">CLAUDE.md says: “Don't use timers to fix flicker.” &nbsp;·&nbsp; The codebase has 3 timers, each with a comment saying why it's fine there.</p>
+      <div id="demoLog" aria-live="polite"></div>
+      <div class="demo-actions">
+        <button class="btn" id="demoAdd">Agent fixes a flicker</button>
+        <button class="btn ghost" id="demoReset">Reset</button>
+        <span>Timers in repo: <span id="demoCount">3</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prose">
+  <p class="secnum">02 · THE PROBLEM</p>
+  <h2>Why writing the rule down loses</h2>
+  <div class="body">
+    <p>So you open <code>CLAUDE.md</code> and add: “Don't use timers to fix flicker.” Next task, the agent reads
+    your one sentence. Then it reads the code, where the menu, the modal, and the tooltip all use timers,
+    each with a comment saying why it is fine there.</p>
+    <p><strong>Your one sentence is now arguing against three working examples</strong>, and each example has an
+    excuse written right next to it. Lauren found that agents use comments and markdown files as a place to
+    put their reasons for not doing the right thing, and the next agent reads those reasons as permission.</p>
+    <p>And if the agent sides with the examples and adds a fourth timer, <strong>nothing fails</strong>. No check
+    catches it. You only find out if you personally read the diff. That is the core problem with prose rules:
+    they are not enforceable.</p>
+  </div>
+  <div class="versus">
+    <div class="lose">
+      <h3>What the agent reads in prose</h3>
+      <ul>
+        <li>One sentence in a rules file</li>
+        <li>Easy to miss, easy to weigh against other context</li>
+        <li>Breaking it fails nothing</li>
+        <li>You catch it only by reading every diff</li>
+      </ul>
+    </div>
+    <div class="win">
+      <h3>What the agent reads in the codebase</h3>
+      <ul>
+        <li>Three working examples of the workaround</li>
+        <li>Each with a comment justifying it</li>
+        <li>Looks like “how this codebase does it”</li>
+        <li>Copied on the next task, and the next</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bigstat">
+    <span class="n">~66,000 → ~12</span>
+    <p>That is how far her team cut their comments: from about sixty-six thousand down to roughly a dozen
+    with a real reason to exist. If a comment is mostly an excuse, it is training data for the next mistake.</p>
+  </div>
+</section>
+
+<section id="fix">
+  <p class="secnum">03 · THE FIX</p>
+  <h2>Turn the correction into a check that fails</h2>
+  <div class="body">
+    <p>Instead of writing the rule, you write a lint rule. A linter checks code against a list of rules and
+    errors when a line breaks one. For the timer, ESLint has a built-in rule called
+    <strong><code>no-restricted-globals</code></strong>. You give it the name <code>setTimeout</code>, and from then on,
+    any code calling <code>setTimeout</code> is a lint error. Not a suggestion. An error.</p>
+    <p>The part most people skip, and she says is the important part: <strong>you write the error message to
+    the agent, and it tells the agent what to do instead.</strong></p>
+  </div>
+<pre><span class="cm">// eslint.config.js — the error message is written TO the agent</span>
+<span class="st">"no-restricted-globals"</span>: [<span class="st">"error"</span>, {
+  name: <span class="st">"setTimeout"</span>,
+  message: <span class="st">"Don't add a timer here. The menu's open state is kept in
+            two places and they update a frame apart, which is the
+            flash. Move it into one place."</span>
+}]</pre>
+  <div class="body">
+    <p>Now replay next week. The modal flashes, the agent adds a timer, it runs the checks, the lint fails,
+    the agent reads the error, learns where the real fix goes, and does that instead. The diff you get has no
+    timer in it for you to catch. Then you delete the timers already in the repo, so the next agent finds no
+    example to copy.</p>
+    <p>Mitchell Hashimoto, who created Terraform, described the same habit in
+    <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener">harness engineering</a>:
+    every time the agent makes a mistake, build a fix so it never makes that mistake again. What Lauren adds
+    is <strong>where</strong> the fix goes: in code that fails, not in a document.</p>
+  </div>
+  <div class="promptbox">
+    <p class="small" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)">The one message to send your agent</p>
+    <p id="promptText" style="margin-top:8px">“Turn this correction into a lint rule. Write the error so it says what to do instead. Remove the existing copies.”</p>
+    <button class="btn" id="copyPrompt">Copy this prompt</button>
+    <span class="small" id="copyNote" aria-live="polite"></span>
+  </div>
+</section>
+
+<section id="pyramid">
+  <p class="secnum">04 · WHERE EACH CORRECTION BELONGS</p>
+  <h2>The potato pyramid</h2>
+  <div class="body">
+    <p>A lint rule only fits some corrections, so she has a drawing for the rest: an upside-down triangle she
+    calls the <strong>potato pyramid</strong>, after her handle. Wide at the top, narrow point at the bottom, with an
+    arrow down the side labeled <strong>cost</strong>.</p>
+    <p>For every correction, you ask these questions <strong>in order</strong>, and stop at the first yes.
+    Tap each band to see what lives there.</p>
+  </div>
+  <div class="pyr-wrap">
+    <div class="cost"><span>COST</span><div class="line"></div></div>
+    <div class="pyr" id="pyr"></div>
+  </div>
+  <div class="pyr-detail" id="pyrDetail" aria-live="polite"></div>
+</section>
+
+<section id="numbers">
+  <p class="secnum">05 · DID IT WORK?</p>
+  <h2>The numbers, with the caveats</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">809 → 10,926</div><div class="l">Pull requests merged per month, June to October.</div></div>
+    <div class="stat"><div class="n">&lt; 0.5%</div><div class="l">Revert rate. It fell by half and stayed there from August on.</div></div>
+    <div class="stat"><div class="n">~1 / day</div><div class="l">Stable releases cut, about once a day.</div></div>
+    <div class="stat"><div class="n">2.3s → 1.4s</div><div class="l">Cold launch time. Some numbers got worse, like idle memory and CPU, and her slide shows those too.</div></div>
+    <div class="stat"><div class="n">7 → 167</div><div class="l">Corrections turned into checks, July to November. This chart is the whole method accumulating.</div></div>
+    <div class="stat"><div class="n">227 people</div><div class="l">Sent a PR in October; 127 of them sent fewer than 10. Context-less contributors, exactly like a fresh agent session.</div></div>
+  </div>
+  <div class="bars" aria-label="Growth charts">
+    <div class="bar-row"><span>PRs · June</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div><span class="bar-v">809</span></div>
+    <div class="bar-row"><span>PRs · October</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-v">10,926</span></div>
+    <div class="bar-row"><span>Checks · July</span><div class="bar-track"><div class="bar-fill gold" style="width:4%"></div></div><span class="bar-v">7</span></div>
+    <div class="bar-row"><span>Checks · November</span><div class="bar-track"><div class="bar-fill gold" style="width:100%"></div></div><span class="bar-v">167</span></div>
+  </div>
+  <div class="body">
+    <p><strong>Two honest caveats the video itself raises.</strong> First, a revert rate only counts changes that got
+    rolled back, not every bug, which is why the speed numbers sit next to it. Second, verification is
+    expensive: one developer she cites spends <strong>70% of her daily tokens verifying</strong> patches and only
+    20 to 30% writing them, and most of Lauren's go there too.</p>
+    <p>The lint-rule part is cheap, written once, and actually saves tokens long-term. The verification part
+    is where you plan a token budget.</p>
+    <p>And the last point, the one that applies most before you scale anything up: <strong>fix your inner loop
+    before building a software factory.</strong> If your inner coding loop produces slop, automating that loop just
+    produces more slop. Her team does run a factory now, with agents using the whole app on every release
+    and merging fixes automatically, but that only works because their pull requests tend to be good by
+    default, which is what all the checks bought them.</p>
+  </div>
+</section>
+
+<section id="pstack">
+  <p class="secnum">06 · HER TOOLKIT</p>
+  <h2>pstack: her public skills pack</h2>
+  <div class="body">
+    <p><strong>pstack</strong> is Lauren's skills pack, published in Cursor's public plugins repo. It packages the
+    habits from the talk as agent skills you can drop into your own setup, including a
+    <strong><code>no-comments</code> skill</strong> for stripping the excuse comments that teach the next agent the wrong
+    pattern.</p>
+    <p>To use it, open the repo, read what each skill does, and copy the ones you want into your agent's
+    skills folder. Start with <code>no-comments</code> if your codebase is full of “this is fine because…”
+    justifications, and pair it with a lint rule so the comments and the workarounds they defend cannot
+    quietly come back.</p>
+  </div>
+  <div class="linklist">
+    <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">pstack on GitHub <span>cursor/plugins · includes no-comments</span></a>
+    <a href="https://eslint.org/docs/latest/rules/no-restricted-globals" target="_blank" rel="noopener">ESLint: no-restricted-globals <span>the timer ban</span></a>
+    <a href="https://eslint.org/docs/latest/rules/no-restricted-imports" target="_blank" rel="noopener">ESLint: no-restricted-imports <span>the useEffect + folder bans</span></a>
+    <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener">Mitchell Hashimoto: harness engineering <span>the same habit, earlier</span></a>
+  </div>
+</section>
+
+<section id="kevin">
+  <p class="secnum">07 · APPLIED HERE</p>
+  <h2>What this means for Kevin and peet</h2>
+  <div class="body">
+    <p>This is not abstract. The two most expensive repeated corrections in this setup,
+    <strong>pushing to the wrong target</strong> and <strong>claiming something was live before it was verified</strong>,
+    currently live as sentences in memory files. In Lauren's framework, that is the fourth band of the
+    pyramid: prose. They work only as long as the agent reads them, remembers them at the right moment,
+    and chooses them over whatever pattern is in front of it. You have seen that fail.</p>
+    <p>Both belong higher up. Draft checks for both already exist and have been tested. Nothing is
+    installed, and no project was touched. They are waiting on Kevin's yes to become the standing step.</p>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div>
+        <h3>Pre-push check: is this the repo Kevin named?</h3>
+        <p>Before any push, the check prints the exact repo origin and the files changed, and
+        <strong>fails</strong> if they do not match the project Kevin named. The Christmas game repo
+        (<code>christmas-game-night</code>) is on the forbidden list, so a push there fails outright.
+        Tested: forbidden repo failed, right repo passed.</p>
+      </div>
+      <span class="pill wait">Draft · awaiting yes</span>
+    </div>
+    <div class="row">
+      <div>
+        <h3>Live check: is the change actually on the page?</h3>
+        <p>Before the word “live” gets said, the check fetches the live URL and <strong>fails</strong> unless the
+        change's actual text is on the page, with a do-not-say-live message when it is missing.
+        Tested: text found passed, missing text failed.</p>
+      </div>
+      <span class="pill wait">Draft · awaiting yes</span>
+    </div>
+  </div>
+  <div class="callout">
+    <p>The move, in one line: every time a correction repeats, ask whether it can become a check that
+    fails, instead of another sentence somebody has to remember.</p>
+  </div>
+</section>
+
+<section id="saved">
+  <p class="secnum">08 · THE SAVED-REELS SHELF</p>
+  <h2>This chat is home for the DM bait</h2>
+  <div class="body">
+    <p>Instagram and TikTok reels love the “comment a keyword and I'll DM you the link” trick. From now on,
+    those land <strong>here</strong> instead: the reel gets watched, the real resource gets extracted, and the actual
+    link gets saved in this chat where it can be opened. No keyword comments, no waiting on a DM that may
+    never come, and no pile of markdown files. One chat, real links.</p>
+    <p>Two already identified and saved:</p>
+  </div>
+  <div class="linklist">
+    <a href="https://www.youtube.com/watch?v=ctoaIC4LHmI" target="_blank" rel="noopener">ZazenCodes: AI Software Factory <span>saved because it is the “factory” end of Lauren's argument, agents running agents</span></a>
+    <a href="https://www.youtube.com/watch?v=JER4k6VeHlU" target="_blank" rel="noopener">Cododev: scaling <span>saved for the scaling side of the same question, what breaks as agent output grows</span></a>
+    <a href="https://www.tiktok.com/@thehypekevin/video/7709533096781040903" target="_blank" rel="noopener">@thehypekevin: why your agent repeats mistakes <span>the breakdown that started this page</span></a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Sources.</strong> Lauren Tan, “All Code Is Slop (Except Mine)” and the @thehypekevin breakdown of it.
+  Every number on this page comes from that talk; nothing here is estimated or added.</p>
+  <p>Send the next reel here and it gets the same treatment: watched, extracted, linked.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  // ---- timer demo ----
+  var mode="prose", timers=3, surfaces=["menu","modal","tooltip","dropdown","popover","drawer","toast","sidebar"];
+  var log=document.getElementById("demoLog"), count=document.getElementById("demoCount"),
+      rule=document.getElementById("demoRule"),
+      bProse=document.getElementById("modeProse"), bCheck=document.getElementById("modeCheck");
+  function setMode(m){
+    mode=m; timers=3; log.innerHTML=""; count.textContent=timers;
+    bProse.setAttribute("aria-pressed", m==="prose");
+    bCheck.setAttribute("aria-pressed", m==="check");
+    if(m==="prose"){
+      rule.className="demo-rule bad";
+      rule.textContent="CLAUDE.md says: “Don't use timers to fix flicker.”  ·  The codebase has 3 timers, each with a comment saying why it's fine there.";
+    }else{
+      rule.className="demo-rule good";
+      rule.textContent="ESLint no-restricted-globals bans setTimeout. The error message tells the agent the root-cause fix.";
+    }
+  }
+  bProse.addEventListener("click",function(){setMode("prose")});
+  bCheck.addEventListener("click",function(){setMode("check")});
+  document.getElementById("demoReset").addEventListener("click",function(){setMode(mode)});
+  document.getElementById("demoAdd").addEventListener("click",function(){
+    var s=surfaces[Math.min(timers,surfaces.length-1)];
+    var line=document.createElement("div"); line.className="logline";
+    if(mode==="prose"){
+      timers++; count.textContent=timers;
+      line.textContent="✓ "+s+" flicker “fixed” with setTimeout(…, 0) + excuse comment. Nothing failed. Timer #"+timers+" merged.";
+    }else{
+      line.className="logline fail";
+      line.textContent="✗ Lint failed on "+s+": “Don't add a timer here. Open state is kept in two places and updates a frame apart. Move it into one place.” Agent does the real fix instead.";
+    }
+    log.appendChild(line);
+    if(mode==="check" && timers>0){
+      var clean=document.createElement("div"); clean.className="logline pass";
+      clean.textContent="Then: delete the 3 existing timers, so the next agent finds no example to copy.";
+      log.appendChild(clean); timers=0; count.textContent="0";
+    }
+  });
+
+  // ---- copy prompt ----
+  var copyBtn=document.getElementById("copyPrompt"), note=document.getElementById("copyNote");
+  copyBtn.addEventListener("click",function(){
+    var text="Turn this correction into a lint rule. Write the error so it says what to do instead. Remove the existing copies.";
+    function done(){ note.textContent=" Copied."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ note.textContent=" Copy failed, long-press the text above."; });
+    }else{ note.textContent=" Long-press the text above to copy."; }
+  });
+
+  // ---- potato pyramid ----
+  var bands=[
+    {t:"1 · The codebase itself",tag:"CHEAPEST",q:"Can I change the code so this mistake cannot be written at all?",
+     body:"API design and architecture. This is the cheapest place a mistake can be stopped, because a machine stops it and you only set it up once.",
+     items:["React's useEffect is hard to use well and agents are bad at it, so they banned it in product code entirely. That whole category of bug was eliminated and nobody reviews for it anymore.",
+            "Their app has a background half and a window half, and agents kept importing background code into the window code, which made the app stutter. Now there are two top-level folders, one per side, and checks ban imports between them.",
+            "ESLint's no-restricted-imports does both jobs: block one named import like useEffect, or block imports from one folder into another."]},
+    {t:"2 · Static analysis",tag:"AUTOMATIC",q:"Can a check catch it automatically?",
+     body:"Lint rules, types, the compiler, tests, CI. The setTimeout ban lives here: the agent writes the workaround, runs the checks, reads an error that names the real fix, and corrects itself before you ever see the diff.",
+     items:["Write the error message to the agent, with the root-cause fix inside it.",
+            "Delete the existing copies, so there is no example left to imitate."]},
+    {t:"3 · Verification",tag:"PROOF",q:"Can the agent run the app and prove it works?",
+     body:"The agent actually runs the app and checks it, or proves the code right with math. This matters because a lint rule can tell you there is no timer in the code. It cannot tell you whether the menu still flashes.",
+     items:["The copyable piece is a feature map: the features in your app from the user's point of view, how a user gets to each one, and what proves each one works.",
+            "So “the menu in the top bar” is not a guess, and the proof is the menu closing with no flash. The agent opens the app, closes the menu, and records it.",
+            "Her team's code review has shrunk into looking at what the agent brings back, videos, screenshots, and diagrams, instead of reading diffs. You watch a few seconds of your menu closing instead of reading code.",
+            "This is the expensive band in tokens: most of the budget goes here, not into writing the patch."]},
+    {t:"4 · Prose",tag:"A SENTENCE",q:"Only now: write it down.",
+     body:"Rules, skills, AGENTS.md. A correction only becomes a line in your rules after it fails the three questions above. Prose is where a correction goes when nothing stronger can hold it, not the first place it goes.",
+     items:["A sentence competes against every working example in the codebase, and the examples usually win.",
+            "Breaking a prose rule fails nothing, so you find out only by reading the diff yourself."]},
+    {t:"5 · Human review",tag:"MOST EXPENSIVE",q:"You catch it, reading, every time.",
+     body:"The point of the pyramid. A mistake that makes it all the way down here has to be caught by you, reading, on every pull request that contains it. That is the most expensive place a mistake can be stopped, and it is where most people's corrections currently live.",
+     items:["Every correction you move up the pyramid is one you stop paying for on every future diff."]}
+  ];
+  var pyr=document.getElementById("pyr"), detail=document.getElementById("pyrDetail");
+  function show(i){
+    var b=bands[i];
+    var btns=pyr.querySelectorAll(".band");
+    for(var k=0;k<btns.length;k++) btns[k].setAttribute("aria-expanded", k===i);
+    var html="<h3>"+b.t+"</h3><div class='body'><p><strong>"+b.q+"</strong></p><p>"+b.body+"</p></div><ul>";
+    for(var j=0;j<b.items.length;j++) html+="<li>"+b.items[j]+"</li>";
+    detail.innerHTML=html+"</ul>";
+  }
+  bands.forEach(function(b,i){
+    var btn=document.createElement("button");
+    btn.className="band"; btn.setAttribute("data-i",i); btn.setAttribute("aria-expanded", i===0);
+    btn.innerHTML="<span><span class='t'>"+b.t+"</span><span class='q'>"+b.q+"</span></span><span class='tag'>"+b.tag+"</span>";
+    btn.addEventListener("click",function(){show(i)});
+    pyr.appendChild(btn);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
